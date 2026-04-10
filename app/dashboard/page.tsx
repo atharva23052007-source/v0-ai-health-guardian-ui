@@ -5,7 +5,9 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
-import { Heart, AlertTriangle, TrendingUp, Bell, Home, MessageSquare, MapPin, Apple } from 'lucide-react'
+import { Heart, AlertTriangle, TrendingUp, Bell, Home, MessageSquare, MapPin, Apple, Activity as ActivityIcon } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { Cell } from 'recharts'
 
 const bpData = [
   { month: 'Jan', systolic: 120, diastolic: 80 },
@@ -15,7 +17,7 @@ const bpData = [
   { month: 'May', systolic: 117, diastolic: 77 },
 ]
 
-const sugarData = [
+const initialSugarData = [
   { day: 'Mon', level: 95 },
   { day: 'Tue', level: 102 },
   { day: 'Wed', level: 98 },
@@ -26,8 +28,26 @@ const sugarData = [
 ]
 
 export default function DashboardPage() {
+  const [sugarData, setSugarData] = useState(initialSugarData)
   const healthScore = 78
   const riskLevel = 'medium'
+
+  useEffect(() => {
+    const storedData = localStorage.getItem('sugarData')
+    if (storedData) {
+      try {
+        setSugarData(JSON.parse(storedData))
+      } catch (e) {
+        console.error("Failed to parse stored sugar data", e)
+      }
+    }
+  }, [])
+
+  const getBarColor = (level: number) => {
+    if (level >= 126) return 'hsl(0, 84%, 60%)' // Red for High
+    if (level >= 100) return 'hsl(35, 92%, 50%)' // Orange for Elevated
+    return 'hsl(181, 100%, 35%)' // Teal for Normal
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -251,9 +271,14 @@ export default function DashboardPage() {
 
             {/* Blood Sugar */}
             <Card>
-              <CardHeader>
-                <CardTitle>Blood Sugar Levels</CardTitle>
-                <CardDescription>Last 7 days</CardDescription>
+              <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+                <div className="space-y-1">
+                  <CardTitle>Blood Sugar Levels</CardTitle>
+                  <CardDescription>Last 7 days</CardDescription>
+                </div>
+                <Link href="/blood-sugar-assessment">
+                  <Button size="sm" className="bg-teal-600 hover:bg-teal-700">Start New Assessment</Button>
+                </Link>
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
@@ -268,7 +293,11 @@ export default function DashboardPage() {
                         borderRadius: '8px',
                       }}
                     />
-                    <Bar dataKey="level" fill="hsl(181, 100%, 35%)" radius={[8, 8, 0, 0]} />
+                    <Bar dataKey="level" radius={[8, 8, 0, 0]}>
+                      {sugarData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={getBarColor(entry.level)} />
+                      ))}
+                    </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </CardContent>
@@ -283,6 +312,31 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
+                {/* Dynamic Blood Sugar Entry */}
+                {sugarData.some(d => d.day === 'Today') && (
+                  <div className="flex items-center justify-between border-b border-border pb-4 bg-teal-50/30 -mx-2 px-2 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-teal-100 rounded-full">
+                        <ActivityIcon className="h-4 w-4 text-teal-600" />
+                      </div>
+                      <div>
+                        <p className="font-medium text-foreground">Blood Sugar Assessment</p>
+                        <p className={`text-sm ${
+                          sugarData.find(d => d.day === 'Today')!.level >= 126 ? 'text-red-600 font-semibold' :
+                          sugarData.find(d => d.day === 'Today')!.level >= 100 ? 'text-orange-600 font-semibold' :
+                          'text-teal-600 font-semibold'
+                        }`}>
+                          {sugarData.find(d => d.day === 'Today')!.level} mg/dL - {
+                            sugarData.find(d => d.day === 'Today')!.level >= 126 ? 'High' :
+                            sugarData.find(d => d.day === 'Today')!.level >= 100 ? 'Elevated' :
+                            'Normal'
+                          }
+                        </p>
+                      </div>
+                    </div>
+                    <span className="text-xs text-muted-foreground italic font-medium">Just now</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <p className="font-medium text-foreground">Blood Pressure Check</p>
