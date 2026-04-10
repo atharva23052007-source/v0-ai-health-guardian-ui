@@ -1,19 +1,12 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
 import { Heart, AlertTriangle, TrendingUp, Bell, Home, MessageSquare, MapPin, Apple } from 'lucide-react'
-
-const bpData = [
-  { month: 'Jan', systolic: 120, diastolic: 80 },
-  { month: 'Feb', systolic: 118, diastolic: 78 },
-  { month: 'Mar', systolic: 122, diastolic: 82 },
-  { month: 'Apr', systolic: 119, diastolic: 79 },
-  { month: 'May', systolic: 117, diastolic: 77 },
-]
 
 const sugarData = [
   { day: 'Mon', level: 95 },
@@ -26,6 +19,22 @@ const sugarData = [
 ]
 
 export default function DashboardPage() {
+  const [bpHistory, setBpHistory] = useState<any[]>([])
+
+  useEffect(() => {
+    async function fetchBPHistory() {
+      try {
+        const response = await fetch('/api/bp-history')
+        const data = await response.json()
+        setBpHistory(data)
+      } catch (err) {
+        console.error('Failed to fetch BP history:', err)
+      }
+    }
+    fetchBPHistory()
+  }, [])
+
+  const latestBP = bpHistory.length > 0 ? bpHistory[bpHistory.length - 1] : { systolic: 120, diastolic: 80 }
   const healthScore = 78
   const riskLevel = 'medium'
 
@@ -83,6 +92,12 @@ export default function DashboardPage() {
               <Button variant="ghost" className="w-full justify-start" size="sm">
                 <Apple className="mr-2 h-4 w-4" />
                 Recommendations
+              </Button>
+            </Link>
+            <Link href="/blood-pressure-assessment">
+              <Button variant="ghost" className="w-full justify-start text-[#00a99d] hover:text-[#008c82] hover:bg-[#00a99d]/5" size="sm">
+                <Heart className="mr-2 h-4 w-4" />
+                BP Assessment
               </Button>
             </Link>
           </div>
@@ -213,13 +228,20 @@ export default function DashboardPage() {
           <div className="grid gap-6 md:grid-cols-2 mb-8">
             {/* Blood Pressure */}
             <Card>
-              <CardHeader>
-                <CardTitle>Blood Pressure Trend</CardTitle>
-                <CardDescription>Last 5 months</CardDescription>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0">
+                <div>
+                  <CardTitle>Blood Pressure Trend</CardTitle>
+                  <CardDescription>Last 5 months</CardDescription>
+                </div>
+                <Link href="/blood-pressure-assessment">
+                  <Button size="sm" className="bg-[#00a99d] hover:bg-[#008c82]">
+                    Start New Assessment
+                  </Button>
+                </Link>
               </CardHeader>
               <CardContent>
                 <ResponsiveContainer width="100%" height={300}>
-                  <LineChart data={bpData}>
+                  <LineChart data={bpHistory}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
                     <XAxis dataKey="month" stroke="#9ca3af" />
                     <YAxis stroke="#9ca3af" />
@@ -286,9 +308,9 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
                     <p className="font-medium text-foreground">Blood Pressure Check</p>
-                    <p className="text-sm text-muted-foreground">120/80 mmHg - Normal</p>
+                    <p className="text-sm text-muted-foreground">{latestBP.systolic}/{latestBP.diastolic} mmHg - {latestBP.systolic >= 140 ? 'High' : (latestBP.systolic >= 120 ? 'Elevated' : 'Normal')}</p>
                   </div>
-                  <span className="text-xs text-muted-foreground">Today at 9:30 AM</span>
+                  <span className="text-xs text-muted-foreground">{latestBP.date || 'Today at 9:30 AM'}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>

@@ -171,6 +171,29 @@ export default function LandingPage() {
                 </p>
               </CardContent>
             </Card>
+
+            {/* Blood Pressure Assessment */}
+            <Card className="border border-border transition-all hover:shadow-lg md:col-span-2 lg:col-span-1">
+              <CardHeader>
+                <div className="mb-4 inline-flex rounded-lg bg-[#00a99d]/10 p-3">
+                  <Heart className="h-6 w-6 text-[#00a99d]" />
+                </div>
+                <CardTitle>BP Assessment</CardTitle>
+                <CardDescription>
+                  Multi-step blood pressure analysis
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  Take a comprehensive assessment to understand your hypertension risk factors and get actionable health guidance.
+                </p>
+                <Link href="/blood-pressure-assessment">
+                  <Button variant="ghost" className="mt-4 w-full justify-start text-[#00a99d] hover:text-[#008c82] p-0">
+                    Start Assessment →
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -239,6 +262,7 @@ export default function LandingPage() {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><Link href="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link></li>
                 <li><Link href="/symptom-checker" className="hover:text-primary transition-colors">Symptom Checker</Link></li>
+                <li><Link href="/blood-pressure-assessment" className="hover:text-primary transition-colors">BP Assessment</Link></li>
                 <li><Link href="/chatbot" className="hover:text-primary transition-colors">AI Chatbot</Link></li>
               </ul>
             </div>

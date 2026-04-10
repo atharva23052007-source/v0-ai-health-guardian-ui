@@ -1,0 +1,177 @@
+[
+  {
+    "month": "Jan",
+    "systolic": 120,
+    "diastolic": 80,
+    "date": "2024-01-15"
+  },
+  {
+    "month": "Feb",
+    "systolic": 118,
+    "diastolic": 78,
+    "date": "2024-02-15"
+  },
+  {
+    "month": "Mar",
+    "systolic": 122,
+    "diastolic": 82,
+    "date": "2024-03-15"
+  },
+  {
+    "month": "Apr",
+    "systolic": 119,
+    "diastolic": 79,
+    "date": "2024-04-15"
+  },
+  {
+    "month": "May",
+    "systolic": 117,
+    "diastolic": 77,
+    "date": "2024-05-15"
+  },
+  {
+    "systolic": 155,
+    "diastolic": 95,
+    "age": 30,
+    "gender": "Male",
+    "symptoms": [],
+    "month": "Apr",
+    "date": "2026-04-10"
+  },
+  {
+    "systolic": 160,
+    "diastolic": 100,
+    "age": 30,
+    "gender": "Male",
+    "symptoms": [
+      "Severe Headache",
+      "Dizziness/Lightheadedness"
+    ],
+    "month": "Apr",
+    "date": "2026-04-10"
+  },
+  {
+    "systolic": 120,
+    "diastolic": 40,
+    "age": 14,
+    "gender": "Male",
+    "symptoms": [
+      "Chest Pain"
+    ],
+    "month": "Apr",
+    "date": "2026-04-10"
+  },
+  {
+    "systolic": 120,
+    "diastolic": 80,
+    "age": 18,
+    "gender": "Male",
+    "month": "Apr",
+    "date": "2026-04-10",
+    "frequency": "weekly",
+    "condition": "activity",
+    "timeOfDay": "morning",
+    "symptoms": [
+      "Vision"
+    ],
+    "medsStatus": "no",
+    "medsList": "",
+    "otherConditions": [
+      "Heart Disease"
+    ],
+    "saltDiet": "moderate",
+    "alcoholSmoking": "none",
+    "activityLevel": "active",
+    "familyHistory": "no"
+  },
+  {
+    "systolic": 170,
+    "diastolic": 110,
+    "age": 65,
+    "gender": "Male",
+    "month": "Apr",
+    "date": "2026-04-10",
+    "frequency": "weekly",
+    "condition": "rest",
+    "timeOfDay": "morning",
+    "symptoms": [],
+    "medsStatus": "yes",
+    "medsList": "",
+    "otherConditions": [
+      "Diabetes"
+    ],
+    "saltDiet": "high",
+    "alcoholSmoking": "regular",
+    "activityLevel": "sedentary",
+    "familyHistory": "yes"
+  },
+  {
+    "systolic": 120,
+    "diastolic": 88,
+    "age": 25,
+    "gender": "Male",
+    "month": "Apr",
+    "date": "2026-04-10",
+    "frequency": "weekly",
+    "condition": "activity",
+    "timeOfDay": "morning",
+    "symptoms": [
+      "Fatigue"
+    ],
+    "medsStatus": "no",
+    "medsList": "",
+    "otherConditions": [
+      "Heart Disease"
+    ],
+    "saltDiet": "moderate",
+    "alcoholSmoking": "none",
+    "activityLevel": "moderate",
+    "familyHistory": "no"
+  },
+  {
+    "systolic": 120,
+    "diastolic": 88,
+    "age": 25,
+    "gender": "Male",
+    "month": "Apr",
+    "date": "2026-04-10",
+    "frequency": "weekly",
+    "condition": "activity",
+    "timeOfDay": "morning",
+    "symptoms": [
+      "Fatigue"
+    ],
+    "medsStatus": "no",
+    "medsList": "",
+    "otherConditions": [
+      "Heart Disease"
+    ],
+    "saltDiet": "moderate",
+    "alcoholSmoking": "none",
+    "activityLevel": "moderate",
+    "familyHistory": "no"
+  },
+  {
+    "systolic": 120,
+    "diastolic": 88,
+    "age": 25,
+    "gender": "Male",
+    "month": "Apr",
+    "date": "2026-04-10",
+    "frequency": "weekly",
+    "condition": "activity",
+    "timeOfDay": "morning",
+    "symptoms": [
+      "Fatigue"
+    ],
+    "medsStatus": "no",
+    "medsList": "",
+    "otherConditions": [
+      "Heart Disease"
+    ],
+    "saltDiet": "moderate",
+    "alcoholSmoking": "none",
+    "activityLevel": "moderate",
+    "familyHistory": "no"
+  }
+]

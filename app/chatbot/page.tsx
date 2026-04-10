@@ -116,6 +116,12 @@ export default function ChatbotPage() {
                 Recommendations
               </Button>
             </Link>
+            <Link href="/blood-pressure-assessment">
+              <Button variant="ghost" className="w-full justify-start text-[#00a99d] hover:text-[#008c82] hover:bg-[#00a99d]/5" size="sm">
+                <Heart className="mr-2 h-4 w-4" />
+                BP Assessment
+              </Button>
+            </Link>
           </div>
         </div>
 
